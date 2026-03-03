@@ -1,0 +1,22 @@
+{
+  "name": "agent-container",
+  "display_name": "Agent Container",
+  "description": "產生適合 Claude Code YOLO Mode 的 Dev Container 配置，包含 iptables 防火牆、白名單網域控制、啟動腳本，確保 AI agent 在安全的沙箱環境中運作。",
+  "version": "1.0.0",
+  "author": "lyhcode",
+  "repository": "https://github.com/lyhcode/agent-container",
+  "license": "MIT",
+  "skills": [
+    {
+      "name": "devcontainer-generator",
+      "path": "skills/devcontainer-generator/SKILL.md",
+      "description": "產生完整 Dev Container 配置：Dockerfile、devcontainer.json、防火牆腳本、啟動腳本"
+    },
+    {
+      "name": "firewall-whitelist",
+      "path": "skills/firewall-whitelist/SKILL.md",
+      "description": "管理 Agent Container 防火牆白名單：新增、移除、檢視允許的外部網域"
+    }
+  ],
+  "tags": ["devcontainer", "claude-code", "yolo-mode", "docker", "firewall", "security", "agent"]
+}
