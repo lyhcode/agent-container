@@ -14,11 +14,25 @@ claude install-skill github:lyhcode/agent-container
 
 產生完整的 Dev Container 配置檔，讓 Claude Code 可以在 `--dangerously-skip-permissions`（YOLO mode）下安全運作。
 
-產出檔案：
+**兩種配置模式：**
+
+| 模式 | 適合場景 | 特色 |
+|------|---------|------|
+| **Firewall Mode** | API Key 使用者 | iptables 網路白名單，單容器 |
+| **Host Bridge Mode** | OAuth 訂閱使用者 | 圖片剪貼簿、瀏覽器 OAuth、host IPC |
+
+**Firewall Mode 產出：**
 - `.devcontainer/devcontainer.json` — 容器定義
 - `.devcontainer/Dockerfile` — 容器映像檔
 - `.devcontainer/init-firewall.sh` — iptables 防火牆腳本
 - `claude-dev.sh` — 容器啟動與 YOLO mode 執行腳本
+
+**Host Bridge Mode 額外產出：**
+- `.devcontainer/bin/xclip` — 剪貼簿 proxy（圖片 + 文字）
+- `scripts/host-open-watcher.sh` — Host 端 IPC daemon
+- `scripts/oauth-port-forward.py` — OAuth callback TCP port forward
+- `scripts/dev.sh` — 增強版啟動腳本（含 auth check）
+- `.devcontainer/docker-compose.yml` — 多服務容器編排
 
 支援的語言 runtime：
 - Node.js / TypeScript
